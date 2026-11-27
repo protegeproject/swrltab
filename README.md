@@ -10,7 +10,7 @@ Clone the core sibling repositories from the build guide plus `swrltab`, all on
 `protege-6`. From their workspace root:
 
 ```sh
-mvn -B -f swrlapi-project/pom.xml -Pcore,standalone,static-analysis clean verify
+mvn -B -f swrlapi-project/pom.xml -Pcore,standalone,nullness,static-analysis clean verify
 ```
 
 No Protégé installation is required. Unzip

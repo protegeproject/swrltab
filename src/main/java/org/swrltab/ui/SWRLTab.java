@@ -39,9 +39,9 @@ public class SWRLTab extends JFrame implements SWRLAPIView
   private static final int APPLICATION_WINDOW_WIDTH = 1000;
   private static final int APPLICATION_WINDOW_HEIGHT = 580;
 
-  @NonNull private final SWRLRulesView rulesView;
-  @NonNull private final FileBackedSWRLRuleEngineModel ruleEngineModel;
-  @NonNull private final SWRLRuleEngineDialogManager dialogManager;
+  private final @NonNull SWRLRulesView rulesView;
+  private final @NonNull FileBackedSWRLRuleEngineModel ruleEngineModel;
+  private final @NonNull SWRLRuleEngineDialogManager dialogManager;
 
   public static void main(@NonNull String[] args)
   {
