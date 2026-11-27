@@ -11,34 +11,31 @@ A [Protégé Desktop Ontology Editor](http://protege.stanford.edu)-based [SWRLTa
 
 ### Building and Running
 
-To build and run this project you must have the following items installed:
+This branch targets SWRLAPI 2.1.5-SNAPSHOT and OWLAPI 5.5.1, with Java 11
+bytecode; the supported validation build uses JDK 17 and Maven 3.9.
+Keep `swrlapi-parent`, `swrlapi`, `swrlapi-drools-engine`, `swrltab`, and
+`swrlapi-project` as sibling checkouts, then run from their workspace directory:
 
-+ [Java 8](http://www.oracle.com/technetwork/java/javase/downloads/index.html)
-+ A tool for checking out a [Git](http://git-scm.com/) repository
-+ Apache's [Maven](http://maven.apache.org/index.html)
+```sh
+mvn -f swrlapi-project/pom.xml -Pcore,standalone,static-analysis clean verify
+```
 
-Get a copy of the latest code:
+Unzip `swrltab/target/swrltab-2.1.5-SNAPSHOT-application.zip` and change into
+its application directory. The main jar and its `lib/` directory must stay together;
+the manifest supplies the dependency class path without merging service files.
 
-    git clone https://github.com/protegeproject/swrltab.git 
+```sh
+# Rules interface; the ontology filename is optional.
+java -jar swrltab-2.1.5-SNAPSHOT.jar [ontology.owl]
 
-Change into the swrltab directory:
+# Queries interface; use ';' instead of ':' in the class path on Windows.
+java -cp "swrltab-2.1.5-SNAPSHOT.jar:lib/*" org.swrltab.ui.SQWRLTab [ontology.owl]
+```
 
-    cd swrltab
-
-Build it with Maven:
-
-    mvn clean install
-
-On build completion, your local Maven repository will contain generated swrltab-${version}.jar and swrltab-${version}-jar-with-dependencies.jar files.
-The ./target directory will also contain these JARs.
-
-You can then run the standalone SQWRLTab as follows:
-
-    mvn exec:java
-
-You can run the standalone SWRLTab as follows:
-
-    java -cp ./target/swrltab-${version}-jar-with-dependencies.jar org.swrltab.ui.SWRLTab 
+`verify` tests the assembled application's class path in a separate Java process,
+including inference, SQWRL arithmetic, editing, saving, closing, and reopening files.
+The distribution uses ordinary OWLAPI dependency jars, without the OSGi distribution's
+embedded libraries or the obsolete Checker compiler/JDK 8 artifacts.
 
 #### License
 
