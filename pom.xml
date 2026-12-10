@@ -4,7 +4,7 @@
   <parent>
     <groupId>edu.stanford.swrl</groupId>
     <artifactId>swrlapi-parent</artifactId>
-    <version>2.1.5-SNAPSHOT</version>
+    <version>3.0.0</version>
     <relativePath>../swrlapi-parent/pom.xml</relativePath>
   </parent>
 
@@ -20,7 +20,7 @@
     <connection>scm:git:git@github.com:protegeproject/swrltab.git</connection>
     <developerConnection>scm:git:git@github.com:protegeproject/swrltab.git</developerConnection>
     <url>https://github.com/protegeproject/swrltab</url>
-    <tag>HEAD</tag>
+    <tag>release-3.0.0</tag>
   </scm>
 
   <issueManagement>
